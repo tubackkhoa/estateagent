@@ -4,6 +4,10 @@ node_modules/
 # Build output
 dist/
 dist-ssr/
+dist-server/
+
+# SQLite database
+data/
 *.local
 
 # TypeScript build info

@@ -1,0 +1,573 @@
+{
+  "source": "https://www.reapit.com",
+  "fetched": "2026-12-22",
+  "modules": [
+    {
+      "name": "Reapit Sales CRM",
+      "publisher": "Reapit",
+      "category": "Platform",
+      "desc": "Unleash your estate agency's potential. Streamline sales progression and close more deals with Reapit's market-leading sales CRM software for estate agencies.",
+      "url": "https://www.reapit.com/platform/sales-crm"
+    },
+    {
+      "name": "Reapit Lettings CRM",
+      "publisher": "Reapit",
+      "category": "Platform",
+      "desc": "Raise your lettings game. Win landlords, fill properties, and streamline tenancies with Reapit's market-leading lettings CRM software for lettings agencies.",
+      "url": "https://www.reapit.com/platform/lettings-crm"
+    },
+    {
+      "name": "Reapit Bookings",
+      "publisher": "Reapit",
+      "category": "Platform",
+      "desc": "Turn portal leads into quality property viewings. Automatically vet renters and offer property viewing slots directly from the property portals with Reapit Bookings.",
+      "url": "https://www.reapit.com/platform/bookings"
+    },
+    {
+      "name": "Reapit Property Management",
+      "publisher": "Reapit",
+      "category": "Platform",
+      "desc": "Hassle-free tenancies. Make life easier for your agents, landlords, and tenants with Reapit's market-leading property management software for lettings agencies.",
+      "url": "https://www.reapit.com/platform/property-management"
+    },
+    {
+      "name": "Reapit Client Accounts",
+      "publisher": "Reapit",
+      "category": "Platform",
+      "desc": "Speed up daily banking tasks and complete landlord payment runs in under a minute with Reapit's market-leading client accounting software for lettings agencies.",
+      "url": "https://www.reapit.com/platform/client-accounts"
+    },
+    {
+      "name": "Reapit DataWarehouse",
+      "publisher": "Reapit",
+      "category": "Platform",
+      "desc": "Turn data into business intelligence. Unlock new opportunities and identify emerging trends by deep diving into property insights with Reapit's DataWarehouse.",
+      "url": "https://www.reapit.com/platform/datawarehouse"
+    }
+  ],
+  "apps": [
+    {
+      "name": "Acaboom",
+      "desc": "Upscale your Market Appraisals and win more instructions, with a digital presentation solution that shares data with Reapit.",
+      "url": "https://www.reapit.com/integrations/acaboom",
+      "publisher": "Acaboom",
+      "category": "Marketing"
+    },
+    {
+      "name": "APLYiD",
+      "desc": "Accelerate customer onboarding and exercise due diligence, with an AML onboarding and biometric ID verification solution that is both available within and shares data with Reapit.",
+      "url": "https://www.reapit.com/integrations/aplyid",
+      "publisher": "APLYiD",
+      "category": "Compliance"
+    },
+    {
+      "name": "Bamboo Auctions",
+      "desc": "Sell stock via auction with an online property auction marketplace, that is both accessible within and shares data with Reapit.",
+      "url": "https://www.reapit.com/integrations/bamboo-auctions",
+      "publisher": "Bamboo Auctions",
+      "category": "Marketing"
+    },
+    {
+      "name": "BriefYourMarket",
+      "desc": "Generate more instructions from your marketing, with a fully managed and automated email marketing platform that shares data with Reapit.",
+      "url": "https://www.reapit.com/integrations/briefyourmarket",
+      "publisher": "BriefYourMarket",
+      "category": "Marketing"
+    },
+    {
+      "name": "Cannell Signs",
+      "desc": "As a premium board erecting and printing company with over 40 years of expertise, Cannell Signs is a credible alternative making its name in the property industry.",
+      "url": "https://www.reapit.com/integrations/cannell-signs",
+      "publisher": "Cannell Signs",
+      "category": "Marketing"
+    },
+    {
+      "name": "CCT",
+      "desc": "Increase sales levels and raise market profile and position with an automated AI-driven advertising and lead-capture platform, that shares data with Reapit.",
+      "url": "https://www.reapit.com/integrations/cct",
+      "publisher": "CCT",
+      "category": "Communication"
+    },
+    {
+      "name": "Coadjute",
+      "desc": "Accelerate property transactions and reduce cancellation rates, with a real time sales progression tool and digital network that is both accessible within and shares data with Reapit.",
+      "url": "https://www.reapit.com/integrations/coadjute",
+      "publisher": "Coadjute",
+      "category": "Efficiency"
+    },
+    {
+      "name": "CommVersion",
+      "desc": "Engage with and qualify out-of-office hour enquiries on your websit, with a human-powered live-chat solution, that shares data with Reapit.",
+      "url": "https://www.reapit.com/integrations/commversion",
+      "publisher": "CommVersion",
+      "category": "Communication"
+    },
+    {
+      "name": "Daft.ie",
+      "desc": "Save time, reduce data duplication and minimise errors when uploading to the daft.ie portal, with a direct feed that draws data from Reapit.",
+      "url": "https://www.reapit.com/integrations/daftie",
+      "publisher": "Daft.ie",
+      "category": "Websites"
+    },
+    {
+      "name": "FCC Paragon",
+      "desc": "Automate tenant referencing and associated processes with an online tenant referencing, rent collection, unpaid rent protection, insurance and utility switching solution, that is both available within and shares data with Reapit.",
+      "url": "https://www.reapit.com/integrations/fcc-paragon",
+      "publisher": "FCC Paragon",
+      "category": "Compliance"
+    },
+    {
+      "name": "Fixflo",
+      "desc": "Manage more properties without any extra workload, with a maintentance management solution that shares data with Reapit.",
+      "url": "https://www.reapit.com/integrations/fixflo",
+      "publisher": "Fixflo",
+      "category": "Efficiency"
+    },
+    {
+      "name": "Flatfair",
+      "desc": "Provide a cheaper alternative to traditional rental deposits, with a rental security solution that draws data from Reapit.",
+      "url": "https://www.reapit.com/integrations/flatfair-5n8a7q5EaboT8T",
+      "publisher": "Flatfair",
+      "category": "Efficiency"
+    },
+    {
+      "name": "FluxPro",
+      "desc": "Win more instructions and generate more viewings, with a digital brochure solution that is both available within and shares data with Reapit.",
+      "url": "https://www.reapit.com/integrations/fluxpro",
+      "publisher": "FluxPro",
+      "category": "Marketing"
+    },
+    {
+      "name": "Gazeal",
+      "desc": "Reduce cancellation rates with an offer reservation service, that is both accessible within and shares data with Reapit.",
+      "url": "https://www.reapit.com/integrations/gazeal",
+      "publisher": "Gazeal",
+      "category": "Finance"
+    },
+    {
+      "name": "Geo Diary",
+      "desc": "Manage your appointments whilst away from the office with a live diary management tool, that is both accessible within and shares data with Reapit.",
+      "url": "https://www.reapit.com/integrations/geo-diary",
+      "publisher": "Geo Diary",
+      "category": "Efficiency"
+    },
+    {
+      "name": "Goodlord",
+      "desc": "Update your pre-tenancy administration processes with a digital platform that automates the entire pre-tenancy journey, that shares data with Reapit.",
+      "url": "https://www.reapit.com/integrations/goodlord",
+      "publisher": "Goodlord",
+      "category": "Compliance"
+    },
+    {
+      "name": "GOTO Refer",
+      "desc": "Refer additional services to buyers and sellers with a concierge referal service, that is available within Reapit.",
+      "url": "https://www.reapit.com/integrations/goto-refer",
+      "publisher": "GOTO Refer",
+      "category": "Customer"
+    },
+    {
+      "name": "GoToView",
+      "desc": "Improve viewing-to-offers conversions and eliminate no-shows, with a virtual viewing solution that shares data with Reapit.",
+      "url": "https://www.reapit.com/integrations/gotoview",
+      "publisher": "GoToView",
+      "category": "Communication"
+    },
+    {
+      "name": "HelpTheMove",
+      "desc": "Reduce pre-tenancy administration, upscale your tenancy journeys and generate additional revenue, with a utility management platform that draws data from Reapit.",
+      "url": "https://www.reapit.com/integrations/helpthemove",
+      "publisher": "HelpTheMove",
+      "category": "Compliance"
+    },
+    {
+      "name": "Homeflow Lead Manager",
+      "desc": "Save time gathering and managing applicant, vendor and landlord registration information and improve appointment levels with motivated customers, with an automated lead management system that shares data with Reapit.",
+      "url": "https://www.reapit.com/integrations/homeflow-lead-manager",
+      "publisher": "Homeflow Lead Manager",
+      "category": "Communication"
+    },
+    {
+      "name": "Homeflow Streetview",
+      "desc": "Move and align, angle, pan or zoom Google Streetview to the correct property, with a tool that is available within and shares data with Reapit.",
+      "url": "https://www.reapit.com/integrations/homeflow-streetview",
+      "publisher": "Homeflow Streetview",
+      "category": "Compliance"
+    },
+    {
+      "name": "Homeppl",
+      "desc": "Save time and effort with tenant onboarding, with a tenant referencing platform that shares data with Reapit.",
+      "url": "https://www.reapit.com/integrations/homeppl",
+      "publisher": "Homeppl",
+      "category": "Compliance"
+    },
+    {
+      "name": "Integrated Interest",
+      "desc": "Raise your business profile and generate more instructions, with a digital marketing platform that shares data with Reapit.",
+      "url": "https://www.reapit.com/integrations/integrated-interest",
+      "publisher": "Integrated Interest",
+      "category": "Marketing"
+    },
+    {
+      "name": "Intouch Displays",
+      "desc": "Revitalise internal and external office displays, with a digital signage solution that draws data from Reapit.",
+      "url": "https://www.reapit.com/integrations/intouch-displays",
+      "publisher": "Intouch Displays",
+      "category": "Communication"
+    },
+    {
+      "name": "Inventory Base",
+      "desc": "Upgrade your inventory and property management processes, with a digital inspection report and signature solution that shares data with Reapit.",
+      "url": "https://www.reapit.com/integrations/inventory-base",
+      "publisher": "Inventory Base",
+      "category": "Compliance"
+    },
+    {
+      "name": "Inventory Hive",
+      "desc": "Upscale your property inspections processes, with an inventory software solution that draws data from Reapit.",
+      "url": "https://www.reapit.com/integrations/inventory-hive",
+      "publisher": "Inventory Hive",
+      "category": "Compliance"
+    },
+    {
+      "name": "JamesEdition",
+      "desc": "Effortlessly promote your high-end property listings on a luxury property marketplace that boasts 1.5 million high-net-worth visitors every month.",
+      "url": "https://www.reapit.com/integrations/jamesedition",
+      "publisher": "JamesEdition",
+      "category": "Communication"
+    },
+    {
+      "name": "JustMoveIn",
+      "desc": "Provide customers with hassle-free move in’s and reduce administration and save time, with a home move and utility management platform that is accessible within and shares data with Reapit.",
+      "url": "https://www.reapit.com/integrations/justmovein",
+      "publisher": "JustMoveIn",
+      "category": "Customer"
+    },
+    {
+      "name": "Kamma",
+      "desc": "Kamma’s proprietary technology monitors and maps every property licensing scheme and council licence register throughout the UK, identifying which laws and regulations apply to each property.",
+      "url": "https://www.reapit.com/integrations/kamma",
+      "publisher": "Kamma",
+      "category": "Compliance"
+    },
+    {
+      "name": "KeyZapp",
+      "desc": "Run compliant and efficient key management, with a digital key tagging system that draws data from Reapit.",
+      "url": "https://www.reapit.com/integrations/keyzapp",
+      "publisher": "KeyZapp",
+      "category": "Efficiency"
+    },
+    {
+      "name": "KPR",
+      "desc": "Save time and effort handling block management, property inspections and maintence issues, with a property inspection and habitation compliance solution that draws data from Reapit.",
+      "url": "https://www.reapit.com/integrations/kpr",
+      "publisher": "KPR",
+      "category": "Compliance"
+    },
+    {
+      "name": "Krispyhouse",
+      "desc": "Save time, reduce data duplication of data and minimise errors when uploading to the Krispyhouse portal, with a direct feed that draws data from Reapit.",
+      "url": "https://www.reapit.com/integrations/krispyhouse",
+      "publisher": "Krispyhouse",
+      "category": "Websites"
+    },
+    {
+      "name": "LeadPro",
+      "desc": "Streamline your lead management processes, with a lead generation and marketing suite that shares data with Reapit.",
+      "url": "https://www.reapit.com/integrations/leadpro",
+      "publisher": "LeadPro",
+      "category": "Communication"
+    },
+    {
+      "name": "Minerva",
+      "desc": "Accelerate your sales onboarding and deal management processes, with a fully branded legal client onboarding solution that is available within and shares data with Reapit.",
+      "url": "https://www.reapit.com/integrations/minerva",
+      "publisher": "Minerva",
+      "category": "Efficiency"
+    },
+    {
+      "name": "Moving Hub",
+      "desc": "Reduce administration and generate additional revenue, with a utility connection and home services solution that is accessible within and shares data with Reapit.",
+      "url": "https://www.reapit.com/integrations/moving-hub",
+      "publisher": "Moving Hub",
+      "category": "Customer"
+    },
+    {
+      "name": "Muuvo",
+      "desc": "Muuvo is a platform that simplifies council and utility notifications, making the lives of agents and home movers easier.",
+      "url": "https://www.reapit.com/integrations/muuvo",
+      "publisher": "Muuvo",
+      "category": "Communication"
+    },
+    {
+      "name": "Myhome.ie",
+      "desc": "Save time, reduce data duplication of data and minimise errors when uploading to the Myhome.ie portal, with a direct feed that draws data from Reapit.",
+      "url": "https://www.reapit.com/integrations/myhomeie",
+      "publisher": "Myhome.ie",
+      "category": "Websites"
+    },
+    {
+      "name": "Nichecom",
+      "desc": "Upscale the presentation of your properties, with a marketing services platform that shares data with Reapit.",
+      "url": "https://www.reapit.com/integrations/nichecom",
+      "publisher": "Nichecom",
+      "category": "Marketing"
+    },
+    {
+      "name": "Notify",
+      "desc": "Provide tenants with additional services, with a utility registration solution that shares data with Reapit.",
+      "url": "https://www.reapit.com/integrations/notify",
+      "publisher": "Notify",
+      "category": "Customer"
+    },
+    {
+      "name": "Online Checklist",
+      "desc": "Reinforce your AML compliance processes, with an upgraded contacts identity checklist that is available within Reapit.",
+      "url": "https://www.reapit.com/integrations/online-checklist",
+      "publisher": "Online Checklist",
+      "category": "Compliance"
+    },
+    {
+      "name": "Perfect Portal",
+      "desc": "Streamline your sales progression processes, with a digital bridge to Perfect Portal law firms that is accessible within and shares data with Reapit.",
+      "url": "https://www.reapit.com/integrations/perfect-portal",
+      "publisher": "Perfect Portal",
+      "category": "Efficiency"
+    },
+    {
+      "name": "PIP Vault",
+      "desc": "Reduce cancellation rates and average time to exchange, with a document vault service that is accessible within and shares data with Reapit.",
+      "url": "https://www.reapit.com/integrations/pip-vault",
+      "publisher": "PIP Vault",
+      "category": "Communication"
+    },
+    {
+      "name": "Property Hive",
+      "desc": "Updating your website with a WordPress plugin that shares data with Reapit.",
+      "url": "https://www.reapit.com/integrations/property-hive",
+      "publisher": "Property Hive",
+      "category": "Websites"
+    },
+    {
+      "name": "Property Network",
+      "desc": "Generate more instructions and improve their promotion, with a digital marketing solution that shares data with Reapit.",
+      "url": "https://www.reapit.com/integrations/property-network",
+      "publisher": "Property Network",
+      "category": "Marketing"
+    },
+    {
+      "name": "Propoly",
+      "desc": "Automate every process from a tenancy offer to move in, with a pre-tenancy lettings platform that shares data with Reapit.",
+      "url": "https://www.reapit.com/integrations/propoly",
+      "publisher": "Propoly",
+      "category": "Compliance"
+    },
+    {
+      "name": "Prospector Pro",
+      "desc": "Monitor your team’s output, measure its success and effectiveness and manage ways to improve your team’s performance through Prospector Pro’s training and 24/7 feedback loop.",
+      "url": "https://www.reapit.com/integrations/prospector-pro",
+      "publisher": "Prospector Pro",
+      "category": "Communication"
+    },
+    {
+      "name": "Push Property",
+      "desc": "Turn your property data into beautiful social media posts that you can publish whenever you choose. Save time, save money and increase your social following.",
+      "url": "https://www.reapit.com/integrations/push-property",
+      "publisher": "Push Property",
+      "category": "Marketing"
+    },
+    {
+      "name": "Register Online",
+      "desc": "Automate communications and reduce no-shows at appointments, with an enquiry management and viewings solution that shares data with Reapit.",
+      "url": "https://www.reapit.com/integrations/register-online-v8T3FGkuTTmApc",
+      "publisher": "Register Online",
+      "category": "Efficiency"
+    },
+    {
+      "name": "ReHeroes",
+      "desc": "Provide 24/7 support for all tenancy questions and maintentance requests, with a property management AI assistant that shares data with Reapit.",
+      "url": "https://www.reapit.com/integrations/reheroes",
+      "publisher": "ReHeroes",
+      "category": "Communication"
+    },
+    {
+      "name": "SalesRook",
+      "desc": "Enable GDPR /AML compliant WhatsApp communications with customers, with a WhatsApp integration that shares data with Reapit.",
+      "url": "https://www.reapit.com/integrations/salesrook",
+      "publisher": "SalesRook",
+      "category": "Communication"
+    },
+    {
+      "name": "Signature Sense",
+      "desc": "Accelerate the receipt of signed documents, with a fully branded electronic document signing solution that is accessible within and shares data with Reapit.",
+      "url": "https://www.reapit.com/integrations/signature-sense",
+      "publisher": "Signature Sense",
+      "category": "Compliance"
+    },
+    {
+      "name": "Smart Compliance",
+      "desc": "An HMRC-compliant AML solution with the cost covered by the client, that is accessible within and shares data with Reapit.",
+      "url": "https://www.reapit.com/integrations/smart-compliance",
+      "publisher": "Smart Compliance",
+      "category": "Compliance"
+    },
+    {
+      "name": "SMS Speedway",
+      "desc": "A branded two-way messaging solution with survey and auto-responder functionality, that is accessible within and shares data with Reapit.",
+      "url": "https://www.reapit.com/integrations/sms-speedway",
+      "publisher": "SMS Speedway",
+      "category": "Communication"
+    },
+    {
+      "name": "Spectre",
+      "desc": "Increase market appraisal volumes and raise stock levels, with an instruction generation marketing tool that draws data from Reapit.",
+      "url": "https://www.reapit.com/integrations/spectre",
+      "publisher": "Spectre",
+      "category": "Marketing"
+    },
+    {
+      "name": "Stitch",
+      "desc": "Accelerated communications with customers, with a compliant and efficient use of WhatsApp that is accessible within and shares data with Reapit.",
+      "url": "https://www.reapit.com/integrations/stitch",
+      "publisher": "Stitch",
+      "category": "Communication"
+    },
+    {
+      "name": "The Lettings Hub",
+      "desc": "Save time and effort during tenant referencing and remain fully compliant, with a pre-tenancy management system that is available within and draws data from Reapit",
+      "url": "https://www.reapit.com/integrations/the-lettings-hub",
+      "publisher": "The Lettings Hub",
+      "category": "Compliance"
+    },
+    {
+      "name": "Thirdfort",
+      "desc": "Protection against fraud and compliance with HMRC regulations with a simple ID check or full AML verification solution, that is accessible within and shares data with Reapit.",
+      "url": "https://www.reapit.com/integrations/thirdfort",
+      "publisher": "Thirdfort",
+      "category": "Compliance"
+    },
+    {
+      "name": "TouchRight",
+      "desc": "Replace physical form completion on property inspections, with a digital paper reporting solution that shares data with Reapit.",
+      "url": "https://www.reapit.com/integrations/touchright",
+      "publisher": "TouchRight",
+      "category": "Compliance"
+    },
+    {
+      "name": "Viewber",
+      "desc": "Provide accompanied viewings when short-staffed, with a viewing assistant service that shares data with Reapit.",
+      "url": "https://www.reapit.com/integrations/viewber",
+      "publisher": "Viewber",
+      "category": "Efficiency"
+    },
+    {
+      "name": "ViewMyChain",
+      "desc": "Improve sales progression processes and reduce cancelled rates, with a data-driven chain management tool that is accessible within and shares data with the Reapit.",
+      "url": "https://www.reapit.com/integrations/viewmychain",
+      "publisher": "ViewMyChain",
+      "category": "Compliance"
+    },
+    {
+      "name": "Webdadi",
+      "desc": "Save time, reduce data duplication and minimise errors when uploading to a Webdadi website, with a property uploader that draws data from Reapit.",
+      "url": "https://www.reapit.com/integrations/webdadi",
+      "publisher": "Webdadi",
+      "category": "Efficiency"
+    },
+    {
+      "name": "Xpress Signs",
+      "desc": "Manage your property sign boards seamlessly from within Reapit. View board history, place and track new requests all from the property details page.",
+      "url": "https://www.reapit.com/integrations/xpress-signs",
+      "publisher": "Xpress Signs",
+      "category": "Marketing"
+    },
+    {
+      "name": "Yomdel",
+      "desc": "Save time gathering and managing registration information and generate appointments with motivated customers, with a 24/7 fully-managed live chat lead management system that shares data with Reapit.",
+      "url": "https://www.reapit.com/integrations/yomdel",
+      "publisher": "Yomdel",
+      "category": "Communication"
+    },
+    {
+      "name": "Yuno",
+      "desc": "Yuno provides integrated monitoring for Property and HMO Licensing (Selective, Additional and Mandatory licensing) and Article 4 Planning.",
+      "url": "https://www.reapit.com/integrations/yuno",
+      "publisher": "Yuno",
+      "category": "Compliance"
+    }
+  ],
+  "offices": [
+    {
+      "city": "London",
+      "lines": [
+        "3rd Floor",
+        "67–74 Saffron Hill",
+        "London EC1N 8QX",
+        "United Kingdom"
+      ]
+    },
+    {
+      "city": "Solihull",
+      "lines": [
+        "5th Floor",
+        "Radcliffe House",
+        "Blenheim Court",
+        "Solihull B91 2AA",
+        "United Kingdom"
+      ]
+    },
+    {
+      "city": "Leeds",
+      "lines": [
+        "Floor 7 Suite 716",
+        "Bruntwood SciTech, West Village",
+        "100 Wellington St",
+        "Leeds LS1 4LT",
+        "United Kingdom"
+      ]
+    },
+    {
+      "city": "Edinburgh",
+      "lines": [
+        "91 George Street",
+        "Edinburgh EH2 3ES",
+        "United Kingdom"
+      ]
+    },
+    {
+      "city": "Melbourne",
+      "lines": [
+        "Level 7, 276 Flinders Street",
+        "Melbourne",
+        "Victoria 3000",
+        "Australia"
+      ]
+    },
+    {
+      "city": "Sydney",
+      "lines": [
+        "Suite 1.02, Level 1",
+        "464 Kent Street",
+        "Sydney NSW 2000",
+        "Australia"
+      ]
+    },
+    {
+      "city": "Brisbane",
+      "lines": [
+        "North Tower",
+        "Level 4/339 Coronation Drive",
+        "Milton QLD 4064",
+        "Australia"
+      ]
+    },
+    {
+      "city": "Aarhus",
+      "lines": [
+        "Værkmestergade 11",
+        "2nd floor",
+        "DK-8000 Aarhus C",
+        "Denmark"
+      ]
+    }
+  ]
+}

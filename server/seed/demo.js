@@ -1,75 +1,7 @@
-// Mock data shaped to mirror the Reapit AgencyCloud "Organiser" and "Diary" screens.
+// Fictional demo records. Contact details use reserved example ranges.
+// Shapes match shared/fields.ts; dates are dd/mm/yyyy and converted when seeding.
 
-export const user = {
-  name: 'Demo User',
-  office: 'Demo Estates',
-}
-
-export const organiserLayout = 'Reapit Let/PM Power Organiser'
-
-// Each group becomes a tile card on the Organiser dashboard.
-// icon: 'property' (blue house) | 'applicant' (green person)
-export const organiserGroups = [
-  {
-    id: 'opportunities',
-    title: 'Opportunities',
-    icon: 'property',
-    rows: [
-      { label: 'Lettings Market Appraisal', count: 29 },
-      { label: 'Lettings MA - Contact 2 Weeks +', count: 29 },
-      { label: 'Lettings MA - Contact 4 Weeks +', count: 29 },
-      { label: 'Withdrawn Properties', count: 0 },
-      { label: 'Withdrawn - Contact 2 Weeks +', count: 0 },
-    ],
-  },
-  {
-    id: 'landlord',
-    title: 'Landlord Management',
-    icon: 'property',
-    rows: [
-      { label: 'Available Properties', count: 2 },
-      { label: 'Available Properties - Contact 1 Weeks +', count: 2 },
-      { label: 'Available Properties - No Tenancy Activity', count: 2 },
-      { label: 'Available Properties - No Price Reduction', count: 2 },
-      { label: 'Available Properties - No Viewing', count: 2 },
-    ],
-  },
-  {
-    id: 'applicant',
-    title: 'Applicant Managment',
-    icon: 'applicant',
-    rows: [
-      { label: 'Active Applicants', count: 3 },
-      { label: 'Hot Applicants', count: 0 },
-      { label: 'Applicants - Pending Sale', count: 0 },
-      { label: 'Applicant - Pending Sale - Contact 4 Weeks +', count: 0 },
-      { label: 'Hot Applicant - No Tenancy Activity', count: 0 },
-    ],
-  },
-  {
-    id: 'accuracy',
-    title: 'Data Accuracy',
-    icon: 'applicant',
-    rows: [
-      { label: 'Applicant - No Price Range', count: 1 },
-      { label: 'Applicant - No Email Address', count: 0 },
-      { label: 'Applicant - No Phone Number', count: 0 },
-      { label: 'Applicant - No Default Renting Position', count: 3 },
-      { label: 'Applicant - No Last Call', count: 3 },
-    ],
-  },
-]
-
-// Vertical tabs down the right edge of the Organiser.
-export const organiserSideTabs = [
-  'Pipeline Management',
-  'Compliance',
-  'Follow Ups',
-  'Property Management',
-]
-
-// Diary staff, each with a colour used for the legend dot and their events.
-export const diaryStaff = [
+export const staff = [
   { id: 'agent1', name: 'Demo Agent One', color: '#2aa79b', enabled: false },
   { id: 'agent2', name: 'Demo Agent Two', color: '#2f6f5e', enabled: false },
   { id: 'user', name: 'Demo User', color: '#f2808a', enabled: true },
@@ -77,8 +9,7 @@ export const diaryStaff = [
   { id: 'agent3', name: 'Demo Agent Three', color: '#b7b02e', enabled: false },
 ]
 
-// A couple of sample diary appointments (staffId maps to diaryStaff.id).
-export const diaryEvents = [
+export const events = [
   { id: 'e1', staffId: 'user', day: 1, start: '10:00', end: '11:00', title: 'Viewing — 12 Sample Suites', type: 'Viewing' },
   { id: 'e2', staffId: 'user', day: 3, start: '14:00', end: '15:30', title: 'Market Appraisal — Ben Sample', type: 'Appraisal' },
   { id: 'e3', staffId: 'agent1', day: 2, start: '09:00', end: '09:30', title: 'Call back — Adam Sample', type: 'Call' },
@@ -139,9 +70,9 @@ export const properties = [
   {
     id: 'p1', ref: 'DEM250085', registered: '18/09/2025',
     line1: 'Flat 1 Example Tower', address: 'Flat 1 Example Tower, 1 Sample Road, London, ZZ1 1AA',
-    latLong: '51.500000, -0.100000', hasImage: true, img: 1,
-    marketType: 'Sales', status: 'For Sale - Available / Tenancy Current', statusShort: 'For Sale - Available / Tenancy Current',
-    vendor: 'Ms. Laura Sample', price: 0, priceLabel: '',
+    latLong: '51.500000, -0.100000', img: 1,
+    marketType: 'Sales', status: 'For Sale - Available / Tenancy Current',
+    vendor: 'Ms. Laura Sample',
     agency: 'Sole Agent', disposal: 'Private Treaty',
     askingPrice: 475000, commission: 1.5,
     attributes: ['1 Total Bedroom', '1 Bathroom', '52 Square Metres', 'Flat/Apartment', 'Town/City', 'Good decoration', 'Leasehold', 'Price per sq m: £9,134'],
@@ -154,9 +85,9 @@ export const properties = [
   {
     id: 'p2', ref: 'DEM250099', registered: '23/09/2025',
     line1: 'Flat 2, 2 Sample Quay', address: 'Flat 2, 2 Sample Quay, Example Place, London, ZZ1 2AA',
-    latLong: '51.500000, -0.100000', hasImage: true, img: 2,
-    marketType: 'Sales', status: 'For Sale - Available', statusShort: 'For Sale - Available - £500,000',
-    vendor: 'Mr. David Sample', price: 500000, priceLabel: '£500,000',
+    latLong: '51.500000, -0.100000', img: 2,
+    marketType: 'Sales', status: 'For Sale - Available',
+    vendor: 'Mr. David Sample',
     agency: 'Sole Agent', disposal: 'Private Treaty',
     askingPrice: 500000, commission: 1.5,
     attributes: ['2 Total Bedrooms', '2 Bathrooms', '91 Square Metres', 'Flat/Apartment', 'Town/City', 'Good decoration', 'Leasehold', 'Price per sq m: £5,495'],
@@ -173,9 +104,9 @@ export const properties = [
   {
     id: 'p3', ref: 'DEM250102', registered: '25/09/2025',
     line1: 'Flat 3 Example Point', address: 'Flat 3 Example Point, 3 Sample Way, London, ZZ1 3AA',
-    latLong: '51.500000, -0.100000', hasImage: true, img: 3,
-    marketType: 'Sales', status: 'For Sale - Available', statusShort: 'For Sale - Available - £680,000',
-    vendor: 'Mr Mark Sample', price: 680000, priceLabel: '£680,000',
+    latLong: '51.500000, -0.100000', img: 3,
+    marketType: 'Sales', status: 'For Sale - Available',
+    vendor: 'Mr Mark Sample',
     agency: 'Sole Agent', disposal: 'Private Treaty',
     askingPrice: 680000, commission: 1.75,
     attributes: ['2 Total Bedrooms', '2 Bathrooms', '98 Square Metres', 'Flat/Apartment', 'Town/City', 'Excellent decoration', 'Leasehold', 'Price per sq m: £6,939'],
@@ -186,9 +117,9 @@ export const properties = [
   {
     id: 'p4', ref: 'DEM250111', registered: '29/09/2025',
     line1: 'Flat, 4 Sample Close, ZZ1 4AA', address: 'Flat, 4 Sample Close, London, ZZ1 4AA',
-    latLong: '51.500000, -0.100000', hasImage: true, img: 4,
-    marketType: 'Lettings', status: 'Tenancy Current - Available', statusShort: 'Tenancy Current - Available - £3,160 pe',
-    vendor: 'Ms. Nina Sample', price: 3160, priceLabel: '£3,160 per month',
+    latLong: '51.500000, -0.100000', img: 4,
+    marketType: 'Lettings', status: 'Tenancy Current - Available',
+    vendor: 'Ms. Nina Sample',
     agency: 'Sole Agent', disposal: 'Private Treaty',
     askingPrice: 3160, commission: 10,
     attributes: ['2 Total Bedrooms', '1 Bathroom', '74 Square Metres', 'Flat/Apartment', 'Town/City', 'Good decoration', 'Leasehold', 'Furnished'],
@@ -199,9 +130,9 @@ export const properties = [
   {
     id: 'p5', ref: 'DEM250120', registered: '02/10/2025',
     line1: 'Flat 5, 5 Sample Quay, London', address: 'Flat 5, 5 Sample Quay, London, ZZ1 5AA',
-    latLong: '51.500000, -0.100000', hasImage: true, img: 5,
-    marketType: 'Lettings', status: 'Market Appraisal', statusShort: 'Market Appraisal - £1,900 per month',
-    vendor: 'Ms Emma Sample', price: 1900, priceLabel: '£1,900 per month',
+    latLong: '51.500000, -0.100000', img: 5,
+    marketType: 'Lettings', status: 'Market Appraisal',
+    vendor: 'Ms Emma Sample',
     agency: 'Sole Agent', disposal: 'Private Treaty',
     askingPrice: 1900, commission: 10,
     attributes: ['1 Total Bedroom', '1 Bathroom', '48 Square Metres', 'Flat/Apartment', 'Town/City', 'Good decoration', 'Leasehold', 'Furnished'],
@@ -212,9 +143,9 @@ export const properties = [
   {
     id: 'p6', ref: 'DEM250126', registered: '05/10/2025',
     line1: 'Flat 6 Example House', address: 'Flat 6 Example House, 6 Sample Road, London, ZZ1 6AA',
-    latLong: '51.500000, -0.100000', hasImage: false, img: 0,
-    marketType: 'Lettings', status: 'Under Offer - Unavailable', statusShort: 'Under Offer - Unavailable - £1,300 per',
-    vendor: 'Mr. Oscar Sample', price: 1300, priceLabel: '£1,300 per month',
+    latLong: '51.500000, -0.100000', img: 0,
+    marketType: 'Lettings', status: 'Under Offer - Unavailable',
+    vendor: 'Mr. Oscar Sample',
     agency: 'Sole Agent', disposal: 'Private Treaty',
     askingPrice: 1300, commission: 10,
     attributes: ['1 Total Bedroom', '1 Bathroom', '45 Square Metres', 'Flat/Apartment', 'Town/City', 'Good decoration', 'Leasehold', 'Unfurnished'],
@@ -225,9 +156,9 @@ export const properties = [
   {
     id: 'p7', ref: 'DEM250130', registered: '07/10/2025',
     line1: 'Flat 7 Sample House', address: 'Flat 7 Sample House, 7 Sample Street, London, ZZ1 7AA',
-    latLong: '51.500000, -0.100000', hasImage: false, img: 0,
-    marketType: 'Lettings', status: 'Under Offer - Unavailable', statusShort: 'Under Offer - Unavailable - £1,300 per',
-    vendor: 'Ms. Paula Sample', price: 1300, priceLabel: '£1,300 per month',
+    latLong: '51.500000, -0.100000', img: 0,
+    marketType: 'Lettings', status: 'Under Offer - Unavailable',
+    vendor: 'Ms. Paula Sample',
     agency: 'Sole Agent', disposal: 'Private Treaty',
     askingPrice: 1300, commission: 10,
     attributes: ['1 Total Bedroom', '1 Bathroom', '46 Square Metres', 'Flat/Apartment', 'Town/City', 'Good decoration', 'Leasehold', 'Unfurnished'],
@@ -235,35 +166,6 @@ export const properties = [
     relationships: { mainOffice: 'Demo Estates', keyContact: 'Demo User' },
     activity: [{ text: 'Demo User - Flat 7 Sample House: offer accepted', stamp: '07/10/2025', by: 'Demo User' }],
   },
-]
-
-export const lettingsLandlords = [
-  { id: 'l1', name: 'Ms Emma Sample', email: 'emma.sample@example.com' },
-  { id: 'l2', name: 'Mr Frank Sample', email: 'frank.sample@example.com' },
-  { id: 'l3', name: 'Mr George Sample', email: 'george.sample@example.com' },
-  { id: 'l4', name: 'Ms Hannah Sample', email: 'hannah.sample@example.com' },
-]
-
-export const lettingsTenancies = [
-  { id: 't1', property: 'Flat 3 Example Point, 3 Sample Way', status: 'Finished', rent: '£2,500 p/m', tenant: 'Ian Sample', img: 3 },
-  { id: 't2', property: 'Flat 9 Example Wharf, 9 Sample Lane', status: 'Current', rent: '£2,400 p/m', tenant: 'Jack Sample', img: 2 },
-  { id: 't3', property: 'Flat 10 Example Court, 10 Sample Row', status: 'Current', rent: '£1,600 p/m', tenant: 'Kate Sample', img: 5 },
-]
-
-// The Lettings hub menu (icons map to names in the UI).
-export const lettingsMenu = [
-  { id: 'landlords', label: 'Recent Landlords', icon: 'clock', expandable: true },
-  { id: 'tenancies', label: 'Recent Tenancies', icon: 'clock', expandable: true },
-  { id: 'works', label: 'Outstanding Works Orders', icon: 'clipboard', expandable: false },
-  { id: 'invoices', label: 'Supplier Invoices', icon: 'invoice', expandable: true },
-  { id: 'reconciliation', label: 'Client Account Reconciliation', icon: 'balance', expandable: false },
-  { id: 'accounts', label: 'Daily Accounts Processes', icon: 'bank', expandable: true },
-  { id: 'arrears', label: 'Chase Arrears', icon: 'arrears', expandable: false },
-  { id: 'credit', label: 'Raise Credit Note', icon: 'undo', expandable: true },
-  { id: 'deposit', label: 'Branch Receipts Deposit Form', icon: 'receipt', expandable: false },
-  { id: 'tax', label: 'Landlord Tax', icon: 'percent', expandable: true },
-  { id: 'reports', label: 'Landlord Reports', icon: 'chart', expandable: true },
-  { id: 'analysis', label: 'Reporting and Analysis', icon: 'analysis', expandable: true },
 ]
 
 export const contacts = [
@@ -279,15 +181,10 @@ export const contacts = [
     address: { flat: '', houseNo: '', address1: '', postcode: '', country: 'United Kingdom' },
     status: 'Active',
     source: '',
-    bankDetails: '',
     correspondence: false,
     dateOfBirth: '',
     relationships: { mainOffice: 'Demo Estates', keyContact: 'Demo User' },
     access: 'Access not restricted',
-    linkedActivity: [
-      { type: 'tenancy', text: 'Tenancy: Current at Flat 8 Sample House, 7 Sample Street, London, ZZ1 7AA' },
-      { type: 'idchecks', text: 'ID Checks (0)' },
-    ],
     activity: [
       { text: 'Demo User - Marketing consent set to not asked', stamp: '06/03/2025', by: 'Demo User' },
       { text: 'Demo User - Contact registered: Ms Clara Sample', stamp: '06/03/2025', by: 'Demo User' },
@@ -305,31 +202,16 @@ export const contacts = [
     address: { flat: '', houseNo: '2', address1: 'Sample Quay', postcode: 'ZZ1 2AA', country: 'United Kingdom' },
     status: 'Active',
     source: 'Zoopla',
-    bankDetails: '',
     correspondence: false,
     dateOfBirth: '',
     relationships: { mainOffice: 'Demo Estates', keyContact: 'Demo Manager' },
     access: 'Access not restricted',
-    linkedActivity: [
-      { type: 'vendor', text: 'Vendor: Flat 2, 2 Sample Quay, Example Place, London, ZZ1 2AA' },
-      { type: 'idchecks', text: 'ID Checks (1)' },
-    ],
     activity: [
       { text: 'Demo Manager - Contact registered: Mr David Sample', stamp: '23/09/2025', by: 'Demo Manager' },
     ],
   },
 ]
 
-export const contactsRecent = contacts.map((c) => ({
-  id: c.id,
-  name: c.name,
-  phone: c.contacts.mobile || c.contacts.home,
-  email: c.contacts.email,
-}))
-
-// NOTE: the live account had no company records ("Recent Companies (0)"),
-// so this record layout is modelled on Reapit's organisation/contact pattern,
-// seeded with sample data so the module is usable.
 export const companies = [
   {
     id: 'co1',
@@ -373,63 +255,15 @@ export const companies = [
   },
 ]
 
-export const companiesRecent = companies.map((c) => ({
-  id: c.id,
-  name: c.name,
-  role: c.role,
-  telephone: c.contacts.telephone,
-  town: c.address.town,
-}))
-
-// Apps marketplace. "logo" is {bg, fg, glyph} for a rendered tile (no real images).
-// NOTE: Property Hive is the real installed app seen in the account; the rest of the
-// marketplace grid is modelled on typical Reapit AppMarket listings.
-export const apps = [
-  { id: 'property-hive', name: 'Property Hive', publisher: 'Property Hive', category: 'Website', installed: true, installedOn: '22/05/2025', desc: 'Sync properties to your WordPress website in real time.', logo: { bg: '#1c1c1c', fg: '#f6c90e', glyph: 'hex' } },
-  { id: 'reapit-web', name: 'Reapit Web', publisher: 'Reapit', category: 'Website', installed: false, desc: 'A fast, responsive estate agency website powered by your data.', logo: { bg: '#0a5c7a', fg: '#ffffff', glyph: 'globe' } },
-  { id: 'payprop', name: 'PayProp', publisher: 'PayProp', category: 'Payments', installed: false, desc: 'Automated rental payment processing and reconciliation.', logo: { bg: '#00a3a1', fg: '#ffffff', glyph: 'pay' } },
-  { id: 'vouch', name: 'Vouch', publisher: 'Vouch', category: 'Referencing', installed: false, desc: 'Tenant referencing and right-to-rent checks.', logo: { bg: '#6a4ea3', fg: '#ffffff', glyph: 'check' } },
-  { id: 'goodlord', name: 'Goodlord', publisher: 'Goodlord', category: 'Lettings', installed: false, desc: 'Streamline the lettings journey from offer to move-in.', logo: { bg: '#2f3a8f', fg: '#ffffff', glyph: 'key' } },
-  { id: 'zoopla', name: 'Zoopla', publisher: 'Zoopla Ltd', category: 'Portals', installed: true, installedOn: '10/02/2025', desc: 'Publish listings to the Zoopla property portal.', logo: { bg: '#8246af', fg: '#ffffff', glyph: 'home' } },
-  { id: 'rightmove', name: 'Rightmove', publisher: 'Rightmove plc', category: 'Portals', installed: false, desc: 'Send your properties to the UK’s largest portal.', logo: { bg: '#00ae9e', fg: '#143d59', glyph: 'home' } },
-  { id: 'inventory-base', name: 'InventoryBase', publisher: 'InventoryBase', category: 'Inventory', installed: false, desc: 'Property inventories, inspections and reports.', logo: { bg: '#e05b2b', fg: '#ffffff', glyph: 'clip' } },
+export const landlords = [
+  { id: 'l1', name: 'Ms Emma Sample', email: 'emma.sample@example.com' },
+  { id: 'l2', name: 'Mr Frank Sample', email: 'frank.sample@example.com' },
+  { id: 'l3', name: 'Mr George Sample', email: 'george.sample@example.com' },
+  { id: 'l4', name: 'Ms Hannah Sample', email: 'hannah.sample@example.com' },
 ]
 
-export const appsMenu = [
-  { id: 'browse', label: 'Browse Apps', icon: 'cloud' },
-  { id: 'my', label: 'My Apps', icon: 'clouddown' },
-  { id: 'recent', label: 'Recent Apps', icon: 'clock', expandable: true },
+export const tenancies = [
+  { id: 't1', property: 'Flat 3 Example Point, 3 Sample Way', status: 'Finished', rent: 2500, tenant: 'Ian Sample', img: 3 },
+  { id: 't2', property: 'Flat 9 Example Wharf, 9 Sample Lane', status: 'Current', rent: 2400, tenant: 'Jack Sample', img: 2 },
+  { id: 't3', property: 'Flat 10 Example Court, 10 Sample Row', status: 'Current', rent: 1600, tenant: 'Kate Sample', img: 5 },
 ]
-
-// The Reports hub menu. divider:true draws a separator line after the item.
-export const reportsMenu = [
-  { id: 'general', label: 'General Reports', icon: 'line', expandable: false },
-  { id: 'power', label: 'Power Reports', icon: 'bars', expandable: false, divider: true },
-  { id: 'sales-daily', label: 'Sales Daily Report', icon: 'calendar', expandable: false },
-  { id: 'lettings-daily', label: 'Lettings Daily Report', icon: 'calendar', expandable: false },
-  { id: 'lettings-pipeline', label: 'Lettings Pipeline Report', icon: 'calendar', expandable: false },
-  { id: 'mi', label: 'MI Analysis', icon: 'analysis', expandable: true },
-  { id: 'recontact', label: 'ReContact', icon: 'idcard', expandable: false },
-  { id: 'prospector', label: 'Prospector', icon: 'prospector', expandable: false },
-  { id: 'custom', label: 'Custom Reports', icon: 'tools', expandable: true },
-  { id: 'recent', label: 'Recent Power Reports (0)', icon: 'clock', expandable: true, empty: true },
-]
-
-export const propertiesRecent = properties.map((p) => ({
-  id: p.id,
-  line1: p.line1,
-  statusShort: p.statusShort,
-  vendor: p.vendor,
-  hasImage: p.hasImage,
-  img: p.img,
-}))
-
-// Short form used by the search flyout / quick list.
-export const applicantsRecent = applicants.map((a) => ({
-  id: a.id,
-  name: a.name,
-  priceFrom: a.requirement.rentFrom,
-  priceTo: a.requirement.rentTo,
-  phone: a.contacts.mobile || a.contacts.home,
-  email: a.contacts.email,
-}))

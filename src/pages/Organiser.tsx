@@ -1,48 +1,34 @@
 import { useEffect, useState } from 'react'
-import { api, type Organiser as OrgData } from '../api'
-import { IcOrganiser, IcChevronDown, IcGear, IcHelp, IcExit, IcProperty, IcApplicant } from '../icons'
+import { useNavigate } from 'react-router-dom'
+import { api, type OrgGroup } from '../api'
+import { IcApplicant, IcOrganiser, IcProperty } from '../icons'
 
 export default function Organiser() {
-  const [data, setData] = useState<OrgData | null>(null)
-  useEffect(() => { api.organiser().then(setData).catch(() => {}) }, [])
+  const nav = useNavigate()
+  const [groups, setGroups] = useState<OrgGroup[]>([])
+  const [error, setError] = useState('')
+  useEffect(() => { api.organiser().then((r) => setGroups(r.groups)).catch((e) => setError(e.message)) }, [])
 
   return (
     <>
-      <div className="toolbar">
-        <div className="layout-pick">
-          <IcOrganiser size={18} />
-          <span>Layout: {data?.layout ?? 'Reapit Let/PM Power Organiser'}</span>
-          <IcChevronDown />
-        </div>
-        <div className="spacer" />
-        <div className="tbtn"><IcGear /><span>Settings</span></div>
-        <div className="tbtn"><IcHelp /></div>
-        <div className="tbtn"><IcExit /></div>
-      </div>
-
+      <div className="toolbar"><div className="layout-pick"><IcOrganiser size={18} /><span>Power Organiser</span></div></div>
       <div className="content">
+        {error && <div className="page-msg" role="alert">{error}</div>}
         <div className="organiser">
           <div className="organiser-grid">
-            {data?.groups.map((g) => (
+            {groups.map((g) => (
               <div className="tile" key={g.id}>
                 <div className="tile-head">{g.title}</div>
                 <div className="tile-rows">
                   {g.rows.map((r) => (
-                    <div className="tile-row" key={r.label}>
-                      <span className={g.icon === 'property' ? 'ico-property' : 'ico-applicant'}>
-                        {g.icon === 'property' ? <IcProperty size={20} /> : <IcApplicant size={20} />}
-                      </span>
+                    <button className="tile-row" key={r.label} onClick={() => nav('/' + g.icon)}>
+                      <span className={'ico-' + g.icon}>{g.icon === 'property' ? <IcProperty size={20} /> : <IcApplicant size={20} />}</span>
                       <span className="label">{r.label}</span>
                       <span className="count">{r.count}</span>
-                    </div>
+                    </button>
                   ))}
                 </div>
               </div>
-            ))}
-          </div>
-          <div className="side-tabs">
-            {data?.sideTabs.map((t) => (
-              <div className="side-tab" key={t}>{t}</div>
             ))}
           </div>
         </div>

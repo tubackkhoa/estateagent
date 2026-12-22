@@ -1,7 +1,7 @@
-import { useEffect, useState } from 'react'
-import { api, type ReportsMenuItem } from '../api'
+import { useState } from 'react'
+import { reportsMenu } from '../menus'
 import {
-  IcReports, IcSearch, IcList, IcClose, IcChevronDown,
+  IcReports, IcSearch, IcChevronDown,
   IcLineChart, IcAnalysis, IcCalendar, IcIdCard, IcProspector, IcTools, IcClock,
 } from '../icons'
 
@@ -17,11 +17,9 @@ const MENU_ICON: Record<string, (p: { size?: number }) => JSX.Element> = {
 }
 
 export default function ReportsPage() {
-  const [menu, setMenu] = useState<ReportsMenuItem[]>([])
   const [open, setOpen] = useState<string | null>(null)
-  useEffect(() => { api.reports().then((r) => setMenu(r.menu)).catch(() => {}) }, [])
 
-  const toggle = (id: string, expandable: boolean) => {
+  const toggle = (id: string, expandable?: boolean) => {
     if (!expandable) return
     setOpen((cur) => (cur === id ? null : id))
   }
@@ -33,8 +31,6 @@ export default function ReportsPage() {
           <div className="ap-search-head">
             <IcReports size={20} />
             <span className="ap-search-title">Reports</span>
-            <IcList size={18} />
-            <IcClose size={18} />
           </div>
           <div className="ap-search-box">
             <input placeholder="Search for a power report" />
@@ -42,7 +38,7 @@ export default function ReportsPage() {
           </div>
 
           <div className="let-menu">
-            {menu.map((m) => {
+            {reportsMenu.map((m) => {
               const Icon = MENU_ICON[m.icon] ?? IcLineChart
               const isOpen = open === m.id
               return (
@@ -54,7 +50,7 @@ export default function ReportsPage() {
                   </button>
                   {isOpen && (
                     <div className="let-sub let-sub-empty">
-                      {m.empty ? 'No recent reports to list' : 'No items to list.'}
+                      No items to list.
                     </div>
                   )}
                 </div>

@@ -1,8 +1,8 @@
-import { NavLink, Route, Routes, useLocation } from 'react-router-dom'
+import { NavLink, Route, Routes } from 'react-router-dom'
 import { useEffect, useState } from 'react'
-import { api, type Session } from './api'
+import { api, setSignedOutHandler, type User } from './api'
 import {
-  IcSearch, IcDoc, IcMail, IcUser, IcOrganiser, IcDiary, IcApplicant, IcProperty,
+  IcUser, IcExit, IcOrganiser, IcDiary, IcApplicant, IcProperty,
   IcLettings, IcContact, IcCompany, IcReports, IcApps,
 } from './icons'
 import Organiser from './pages/Organiser'
@@ -14,7 +14,8 @@ import ContactPage from './pages/Contact'
 import CompanyPage from './pages/Company'
 import ReportsPage from './pages/Reports'
 import AppsPage from './pages/Apps'
-import Placeholder from './pages/Placeholder'
+import { report } from './records'
+import Login from './pages/Login'
 
 const navItems = [
   { to: '/', label: 'Organiser', Icon: IcOrganiser, end: true },
@@ -29,26 +30,28 @@ const navItems = [
 ]
 
 export default function App() {
-  const [session, setSession] = useState<Session | null>(null)
-  const loc = useLocation()
+  // undefined while we find out, null when signed out
+  const [user, setUser] = useState<User | null | undefined>(undefined)
+  const [offline, setOffline] = useState('')
 
   useEffect(() => {
-    api.session().then(setSession).catch(() => {})
+    setSignedOutHandler(() => setUser(null))
+    api.session().then((r) => setUser(r.user)).catch((e) => { if (e.status !== 401) setOffline(e.message) })
   }, [])
 
-  const user = session?.user ?? { name: 'Demo User', office: 'Demo Estates' }
-  const title = navItems.find((n) => (n.end ? loc.pathname === '/' : loc.pathname.startsWith(n.to)))?.label
+  const signOut = () => { api.logout().then(() => setUser(null)).catch(report) }
+
+  if (user === undefined) return <div className="page-msg" role="status">{offline || 'Loading…'}</div>
+  if (!user) return <Login onSignedIn={setUser} />
 
   return (
     <div className="app">
       <nav className="nav">
-        <div className="nav-top">
-          <IcSearch /><IcDoc /><IcMail />
-        </div>
         <div className="nav-user">
           <div className="avatar"><IcUser size={46} /></div>
           <div className="name">{user.name}</div>
           <div className="office">{user.office}</div>
+          <button className="signout" onClick={signOut}><IcExit size={14} /> Sign out</button>
         </div>
         <div className="nav-items">
           {navItems.map(({ to, label, Icon, end }) => (
@@ -61,10 +64,7 @@ export default function App() {
 
       <div className="main">
         <div className="titlebar">
-          <span>Reapit</span>
-          <div className="win-controls">
-            <span>&#8211;</span><span>&#9633;</span><span>&#10005;</span>
-          </div>
+          <span>Estate Agent</span>
         </div>
         <Routes>
           <Route path="/" element={<Organiser />} />
@@ -80,7 +80,7 @@ export default function App() {
           <Route path="/company/:id" element={<CompanyPage />} />
           <Route path="/reports" element={<ReportsPage />} />
           <Route path="/apps" element={<AppsPage />} />
-          <Route path="*" element={<Placeholder title={title ?? 'Reapit'} />} />
+          <Route path="*" element={<div className="page-msg">That page does not exist.</div>} />
         </Routes>
       </div>
     </div>

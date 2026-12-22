@@ -1,114 +1,93 @@
-const base = '/api'
+import type { Resource } from '../shared/fields.ts'
 
-async function get<T>(path: string): Promise<T> {
-  const r = await fetch(base + path)
-  if (!r.ok) throw new Error(`${path} -> ${r.status}`)
-  return r.json()
-}
+export type { Resource }
+export type User = { name: string; office: string }
+export type OrgGroup = { id: string; title: string; icon: 'property' | 'applicant'; rows: { label: string; count: number }[] }
+export type Staff = { id: string; name: string; color: string; enabled: boolean }
+export type Activity = { id: number; text: string; stamp: string; by: string }
 
-export type OrgRow = { label: string; count: number }
-export type OrgGroup = { id: string; title: string; icon: 'property' | 'applicant'; rows: OrgRow[] }
-export type Organiser = { layout: string; groups: OrgGroup[]; sideTabs: string[] }
+type Relationships = { mainOffice: string; keyContact: string }
+type Phones = { mobile: string; home: string; email: string }
+export type Row = { id: number; ref: string }
 
-export type DiaryStaff = { id: string; name: string; color: string; enabled: boolean }
-export type DiaryEvent = { id: string; staffId: string; day: number; start: string; end: string; title: string; type: string }
-export type WeekDay = { index: number; label: string; iso: string }
-export type Diary = { week: WeekDay[]; hours: string[]; staff: DiaryStaff[]; events: DiaryEvent[] }
-
-export type Session = { user: { name: string; office: string }; layout: string }
-
-export type ApplicantListItem = {
-  id: string; name: string; priceFrom: number; priceTo: number; phone: string; email: string
-}
-export type ActivityItem = { date: string; time: string; text: string; stamp: string; by: string }
-export type Applicant = {
-  id: string; ref: string; name: string; type: string; registered: string
-  identityCheck: boolean; marketingConsent: boolean
-  contacts: { mobile: string; home: string; email: string }
-  active: string; negotiator: string; status: string; source: string
-  nextCall: string; archiveIn: number
+export type Applicant = Row & {
+  name: string; type: string; registered: string
+  identityCheck: boolean; marketingConsent: boolean; contacts: Phones
+  active: string; negotiator: string; status: string; source: string; nextCall: string; archiveIn: number
   requirement: { rentFrom: number; rentTo: number; period: string }
-  requirementNotes: string
-  extraApplicants: string[]
-  relationships: { mainOffice: string; keyContact: string }
-  activity: ActivityItem[]
+  requirementNotes: string; extraApplicants: string[]
+  relationships: Relationships; activity: Activity[]
 }
-
-export type PropertyListItem = {
-  id: string; line1: string; statusShort: string; vendor: string; hasImage: boolean; img: number
-}
-export type Property = {
-  id: string; ref: string; registered: string; line1: string; address: string; latLong: string
-  hasImage: boolean; img: number
-  marketType: string; status: string; statusShort: string
-  vendor: string; price: number; priceLabel: string
+export type Property = Row & {
+  registered: string; line1: string; address: string; latLong: string; img: number
+  marketType: string; status: string; vendor: string; priceLabel: string
   agency: string; disposal: string; askingPrice: number; commission: number
-  attributes: string[]; description: string
-  relationships: { mainOffice: string; keyContact: string }
-  activity: { text: string; stamp: string; by: string }[]
+  attributes: string[]; description: string; notes: string
+  relationships: Relationships; activity: Activity[]
 }
-
-export type LettingsMenuItem = { id: string; label: string; icon: string; expandable: boolean }
-export type Landlord = { id: string; name: string; email: string }
-export type Tenancy = { id: string; property: string; status: string; rent: string; tenant: string; img: number }
-export type Lettings = { menu: LettingsMenuItem[]; landlords: Landlord[]; tenancies: Tenancy[] }
-
-export type ContactListItem = { id: string; name: string; phone: string; email: string }
-export type Contact = {
-  id: string; ref: string; title: string; first: string; last: string; name: string; registered: string
-  identityCheck: boolean; marketingConsent: boolean
-  contacts: { mobile: string; home: string; email: string }
+export type Contact = Row & {
+  title: string; first: string; last: string; name: string; registered: string
+  identityCheck: boolean; marketingConsent: boolean; contacts: Phones
   address: { flat: string; houseNo: string; address1: string; postcode: string; country: string }
-  status: string; source: string; bankDetails: string; correspondence: boolean; dateOfBirth: string
-  relationships: { mainOffice: string; keyContact: string }
-  access: string
-  linkedActivity: { type: string; text: string }[]
-  activity: { text: string; stamp: string; by: string }[]
+  status: string; source: string; correspondence: boolean; dateOfBirth: string
+  relationships: Relationships; access: string
+  linkedActivity: { type: string; text: string }[]; activity: Activity[]
 }
-
-export type CompanyListItem = { id: string; name: string; role: string; telephone: string; town: string }
-export type Company = {
-  id: string; ref: string; name: string; branch: string; registered: string
-  companyRegNo: string; vatRegNo: string
+export type Company = Row & {
+  name: string; branch: string; registered: string; companyRegNo: string; vatRegNo: string
   contacts: { telephone: string; email: string; website: string }
   address: { line1: string; line2: string; town: string; postcode: string; country: string }
-  status: string; role: string
-  relationships: { mainOffice: string; keyContact: string }
-  people: { id: string; name: string; role: string }[]
-  activity: { text: string; stamp: string; by: string }[]
+  status: string; role: string; relationships: Relationships
+  people: { id: number; name: string; role: string }[]; activity: Activity[]
+}
+export type Landlord = Row & { name: string; email: string; phone: string }
+export type Tenancy = Row & { property: string; status: string; rent: number; tenant: string; startDate: string; endDate: string; img: number }
+export type DiaryEvent = Row & { staffId: string; date: string; start: string; end: string; title: string; type: string }
+export type AppItem = Row & { name: string; publisher: string; category: string; installed: boolean; installedOn: string; desc: string; url: string }
+
+export class ApiError extends Error {
+  constructor(message: string, public status: number, public fields: Record<string, string> = {}) { super(message) }
+}
+
+let onSignedOut = () => {}
+export const setSignedOutHandler = (fn: () => void) => { onSignedOut = fn }
+
+async function send<T>(method: string, path: string, body?: unknown): Promise<T> {
+  let r: Response
+  try {
+    r = await fetch('/api' + path, {
+      method,
+      headers: body === undefined ? undefined : { 'Content-Type': 'application/json' },
+      body: body === undefined ? undefined : JSON.stringify(body),
+    })
+  } catch {
+    throw new ApiError('Could not reach the server. Check your connection and try again.', 0)
+  }
+  if (r.status === 204) return undefined as T
+  const data = await r.json().catch(() => ({}))
+  if (!r.ok) {
+    if (r.status === 401 && path !== '/login') onSignedOut()
+    throw new ApiError(data.error ?? 'Something went wrong.', r.status, data.errors)
+  }
+  return data
 }
 
 export const api = {
-  session: () => get<Session>('/session'),
-  organiser: () => get<Organiser>('/organiser'),
-  diary: () => get<Diary>('/diary'),
-  applicants: (q?: string) => get<{ applicants: ApplicantListItem[] }>('/applicants' + (q ? `?q=${encodeURIComponent(q)}` : '')),
-  applicant: (id: string) => get<Applicant>(`/applicants/${id}`),
-  properties: (q?: string) => get<{ properties: PropertyListItem[] }>('/properties' + (q ? `?q=${encodeURIComponent(q)}` : '')),
-  property: (id: string) => get<Property>(`/properties/${id}`),
-  lettings: () => get<Lettings>('/lettings'),
-  contactsList: (q?: string) => get<{ contacts: ContactListItem[] }>('/contacts' + (q ? `?q=${encodeURIComponent(q)}` : '')),
-  contact: (id: string) => get<Contact>(`/contacts/${id}`),
-  companies: (q?: string) => get<{ companies: CompanyListItem[] }>('/companies' + (q ? `?q=${encodeURIComponent(q)}` : '')),
-  company: (id: string) => get<Company>(`/companies/${id}`),
-  reports: () => get<{ menu: ReportsMenuItem[] }>('/reports'),
-  apps: (opts?: { q?: string; installed?: boolean }) => {
-    const p = new URLSearchParams()
-    if (opts?.q) p.set('q', opts.q)
-    if (opts?.installed) p.set('installed', 'true')
-    const qs = p.toString()
-    return get<AppsResponse>('/apps' + (qs ? `?${qs}` : ''))
-  },
-}
+  login: (username: string, password: string) => send<{ user: User }>('POST', '/login', { username, password }),
+  logout: () => send<void>('POST', '/logout'),
+  session: () => send<{ user: User }>('GET', '/session'),
+  organiser: () => send<{ groups: OrgGroup[] }>('GET', '/organiser'),
+  staff: () => send<{ items: Staff[] }>('GET', '/staff').then((r) => r.items),
 
-export type ReportsMenuItem = {
-  id: string; label: string; icon: string; expandable: boolean; divider?: boolean; empty?: boolean
-}
+  list: <T>(resource: Resource, params: Record<string, string> = {}) =>
+    send<{ items: T[] }>('GET', `/${resource}?${new URLSearchParams(params)}`).then((r) => r.items),
+  get: <T>(resource: Resource, id: number | string) => send<T>('GET', `/${resource}/${id}`),
+  create: <T>(resource: Resource, values: Record<string, unknown>) => send<T>('POST', `/${resource}`, values),
+  update: <T>(resource: Resource, id: number, values: Record<string, unknown>) => send<T>('PUT', `/${resource}/${id}`, values),
+  remove: (resource: Resource, id: number) => send<void>('DELETE', `/${resource}/${id}`),
 
-export type AppLogo = { bg: string; fg: string; glyph: string }
-export type AppItem = {
-  id: string; name: string; publisher: string; category: string
-  installed: boolean; installedOn?: string; desc: string; logo: AppLogo
+  addNote: (resource: Resource, id: number, text: string) => send<void>('POST', `/${resource}/${id}/activity`, { text }),
+  removeNote: (resource: Resource, id: number, noteId: number) => send<void>('DELETE', `/${resource}/${id}/activity/${noteId}`),
+  linkPerson: (companyId: number, contactId: number, role: string) => send<void>('POST', `/companies/${companyId}/people`, { contactId, role }),
+  unlinkPerson: (companyId: number, contactId: number) => send<void>('DELETE', `/companies/${companyId}/people/${contactId}`),
 }
-export type AppsMenuItem = { id: string; label: string; icon: string; expandable?: boolean }
-export type AppsResponse = { menu: AppsMenuItem[]; apps: AppItem[]; recent: AppItem[] }

@@ -1,46 +1,38 @@
-import { useEffect, useState } from 'react'
-import { useNavigate, useParams } from 'react-router-dom'
-import { api, type Company, type CompanyListItem } from '../api'
+import type { Company } from '../api'
+import { fmtDate } from '../format'
+import CompanyPeople from './CompanyPeople'
+import { ActivityFeed, NewButton, RecordActions, useRecordPage } from '../records'
 import {
-  IcSearch, IcBriefcase, IcList, IcClose, IcChevronDown, IcPhone, IcMail, IcGlobe, IcPin,
-  IcJournal, IcPrint, IcLetters, IcSave, IcExit, IcPlusCircle, IcFilter, IcCheckCircle, IcContact,
+  IcBriefcase, IcCheckCircle, IcChevronDown, IcContact, IcGlobe, IcJournal, IcLetters, IcMail,
+  IcPencil, IcPhone, IcPin, IcPrint, IcSearch,
 } from '../icons'
 
 export default function CompanyPage() {
-  const { id } = useParams()
-  const nav = useNavigate()
-  const [query, setQuery] = useState('')
-  const [list, setList] = useState<CompanyListItem[]>([])
-  const [record, setRecord] = useState<Company | null>(null)
-
-  useEffect(() => { api.companies(query).then((r) => setList(r.companies)).catch(() => {}) }, [query])
-  useEffect(() => {
-    if (id) api.company(id).then(setRecord).catch(() => setRecord(null))
-    else setRecord(null)
-  }, [id])
-
+  const p = useRecordPage<Company>('companies', '/company', 'company', (r) => r.name)
   return (
     <div className="content">
       <div className="applicant">
-        <SearchPanel query={query} setQuery={setQuery} list={list} activeId={id} onPick={(cid) => nav(`/company/${cid}`)} />
-        {record ? <CompanyRecord c={record} onPerson={(pid) => nav(`/contact/${pid}`)} /> : <EmptyRecord hasAny={list.length > 0} />}
+        <SearchPanel query={p.query} setQuery={p.setQuery} list={p.list} activeId={p.id} onPick={p.open} onNew={p.add} />
+        {p.record
+          ? <CompanyRecord c={p.record} onEdit={p.edit} onDelete={p.remove} onChange={p.refresh} />
+          : <EmptyRecord problem={p.problem} />}
       </div>
+      {p.dialog}
     </div>
   )
 }
 
 function SearchPanel({
-  query, setQuery, list, activeId, onPick,
+  query, setQuery, list, activeId, onPick, onNew,
 }: {
-  query: string; setQuery: (s: string) => void; list: CompanyListItem[]; activeId?: string; onPick: (id: string) => void
+  query: string; setQuery: (s: string) => void; list: Company[]; activeId?: number; onPick: (id: number) => void; onNew: () => void
 }) {
   return (
     <div className="ap-search cm-search">
       <div className="ap-search-head">
         <IcBriefcase size={20} />
         <span className="ap-search-title">Company</span>
-        <IcList size={18} />
-        <IcClose size={18} />
+        <NewButton label="New" onClick={onNew} />
       </div>
       <div className="ap-search-box">
         <input placeholder="Search for a company" value={query} onChange={(e) => setQuery(e.target.value)} />
@@ -54,32 +46,34 @@ function SearchPanel({
         {list.map((c) => (
           <button key={c.id} className={'ap-list-item' + (c.id === activeId ? ' active cm-active' : '')} onClick={() => onPick(c.id)}>
             <div className="ap-name cm-name">{c.name}</div>
-            <div className="ap-contact"><IcBriefcase size={13} /> {c.role} · {c.town}</div>
-            <div className="ap-contact"><IcPhone size={13} /> {c.telephone}</div>
+            <div className="ap-contact"><IcBriefcase size={13} /> {c.role}{c.branch && ` · ${c.branch}`}</div>
+            <div className="ap-contact"><IcPhone size={13} /> {c.contacts.telephone || '—'}</div>
           </button>
         ))}
-        {list.length === 0 && <div className="cm-empty">No recent companies to list</div>}
+        {list.length === 0 && <div className="cm-empty">No companies to list.</div>}
       </div>
     </div>
   )
 }
 
-function EmptyRecord({ hasAny }: { hasAny: boolean }) {
+function EmptyRecord({ problem }: { problem: string }) {
   return (
     <div className="ap-record ap-record-empty">
       <div style={{ textAlign: 'center', color: '#9aa0a5' }}>
         <IcBriefcase size={54} />
-        <p>{hasAny ? 'Select a company to open its record.' : 'No company records yet.'}</p>
+        <p>{problem || 'Select a company to open its record.'}</p>
       </div>
     </div>
   )
 }
 
-function CompanyRecord({ c, onPerson }: { c: Company; onPerson: (id: string) => void }) {
+type RecordProps = { c: Company; onEdit: () => void; onDelete: () => void; onChange: () => void }
+
+function CompanyRecord({ c, onEdit, onDelete, onChange }: RecordProps) {
   const title = [c.name, c.branch].filter(Boolean).join(' — ')
   return (
     <div className="ap-record cm-record">
-      <div className="cm-head">{title} - Registered {c.registered} - {c.ref}</div>
+      <div className="cm-head">{title} - Registered {fmtDate(c.registered)} - {c.ref}</div>
 
       <div className="ap-toolbar cm-toolbar">
         <button className="ap-tb cm-tb"><IcContact /> People</button>
@@ -87,8 +81,7 @@ function CompanyRecord({ c, onPerson }: { c: Company; onPerson: (id: string) => 
         <div className="ap-tb-spacer" />
         <button className="ap-tb cm-tb"><IcPrint /> Print</button>
         <button className="ap-tb cm-tb"><IcLetters /> Letters</button>
-        <button className="ap-tb cm-tb ap-tb-icon"><IcSave /></button>
-        <button className="ap-tb cm-tb ap-tb-icon"><IcExit /></button>
+        <RecordActions cls="cm-tb" onEdit={onEdit} onDelete={onDelete} />
       </div>
 
       <div className="ap-cols">
@@ -125,40 +118,17 @@ function CompanyRecord({ c, onPerson }: { c: Company; onPerson: (id: string) => 
           </div>
 
           <div className="ap-card">
-            <div className="ap-card-head"><span>Relationships</span><IcPlusCircle /></div>
+            <div className="ap-card-head"><span>Relationships</span><button className="ap-edit" aria-label="Edit relationships" onClick={onEdit}><IcPencil /></button></div>
             <div className="ap-rel"><span className="ap-rel-k">Main Office</span><a className="ap-link">{c.relationships.mainOffice}</a></div>
             <div className="ap-rel"><span className="ap-rel-k">Key Contact</span><a className="ap-link">{c.relationships.keyContact}</a></div>
           </div>
 
-          <div className="ap-card">
-            <div className="ap-card-head"><span>People ({c.people.length})</span><IcPlusCircle /></div>
-            {c.people.map((p) => (
-              <button key={p.id} className="cm-person" onClick={() => onPerson(p.id)}>
-                <span className="cm-person-ico"><IcContact size={16} /></span>
-                <span className="cm-person-name">{p.name}</span>
-                <span className="cm-person-role">{p.role}</span>
-              </button>
-            ))}
-          </div>
+          <CompanyPeople company={c} onChange={onChange} />
         </div>
 
         {/* ---- Column 3 ---- */}
         <div className="ap-col">
-          <div className="ap-card ap-grow">
-            <div className="ap-card-head">
-              <span className="ap-feed-title">Activity Feed <IcChevronDown size={14} /></span>
-              <span className="ap-feed-actions"><IcFilter /><IcPlusCircle /></span>
-            </div>
-            <div className="ap-feed-filter"><input placeholder="Type to filter activity" /><IcSearch size={15} /></div>
-            <div className="ap-feed">
-              {c.activity.map((it, i) => (
-                <div className="ap-feed-item" key={i}>
-                  <div className="ap-feed-text">{it.stamp} {it.text}</div>
-                  <div className="ap-feed-meta">{it.stamp} by {it.by}</div>
-                </div>
-              ))}
-            </div>
-          </div>
+          <ActivityFeed resource="companies" id={c.id} items={c.activity} onChange={onChange} />
         </div>
       </div>
     </div>
